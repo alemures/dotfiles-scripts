@@ -4,7 +4,7 @@ import os from 'os';
 import { run } from './utils';
 
 const appDirs = [
-  '~/.local/share/applications',
+  os.homedir() + '/.local/share/applications',
   '/usr/share/applications',
   '/usr/local/share/applications',
 ];
@@ -16,14 +16,17 @@ appDirs
     fs.readdirSync(dir)
       .filter((file) => path.extname(file) === '.desktop')
       .map((file) => path.parse(file).name)
-      .sort()
       .forEach((filename) => apps.push(filename));
   });
 
+const collator = new Intl.Collator('en');
 const dmenuResult = run({
   command: 'dmenu',
   args: ['-i', '-p', 'Run app:'],
-  options: { input: apps.join(os.EOL), silentExit: true },
+  options: {
+    input: apps.sort(collator.compare).join(os.EOL),
+    silentExit: true,
+  },
 });
 
 const app = dmenuResult.stdout.trim();
