@@ -25,7 +25,19 @@ const dmenuResult = run({
 const configPath = configs[dmenuResult.stdout.trim()];
 if (!configPath) throw new Error('Invalid config option');
 
+// Root requires full path to editor as it was installed via mise
+const editorFullPathOutput = run({
+  command: 'which',
+  args: [editor],
+});
+
 run({
   command: terminal,
-  args: ['-e', 'sudo', editor, configPath],
+  args: [
+    '-e',
+    'env',
+    `SUDO_EDITOR=${editorFullPathOutput.stdout.trim()}`,
+    'sudoedit',
+    configPath,
+  ],
 });
