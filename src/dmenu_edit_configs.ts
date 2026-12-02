@@ -14,7 +14,6 @@ const configs: Record<string, string | undefined> = {
   i3status: `${home}/.config/i3status/config`,
   picom: `${home}/.config/picom/picom.conf`,
   profile: `${home}/.profile`,
-  ranger: `${home}/.config/ranger/rc.conf`,
   vim: `${home}/.vimrc`,
   xresources: `${home}/.Xresources`,
 };
