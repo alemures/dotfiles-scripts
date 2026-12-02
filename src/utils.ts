@@ -152,7 +152,8 @@ export function run({ command, args = [], options = {} }: RunArgs) {
 
   // Automatically add dmenu style arguments
   if (command === 'dmenu') {
-    args = args.concat(getDMenuStyleArgs());
+    command = 'rofi';
+    args = args.concat(getDMenuStyleArgs()).concat('-dmenu');
   }
 
   if (isDebug) console.log('COMMAND:', command, args);
